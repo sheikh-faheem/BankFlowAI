@@ -1,0 +1,10 @@
+
+streamlit
+pandas
+numpy
+google-cloud-bigquery
+db-dtypes
+pyarrow
+plotly
+python-dotenv
+sqlalchemy

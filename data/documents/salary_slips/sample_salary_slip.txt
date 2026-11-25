@@ -1,0 +1,26 @@
+
+TECHNOVA SOLUTIONS PVT. LTD.
+MONTHLY SALARY SLIP
+
+Employee Name: Arjun Sharma
+Employee ID: EMP1025
+Designation: Software Engineer
+Department: Technology
+Pay Period: October 2026
+
+EARNINGS
+Basic Salary: 35000
+House Rent Allowance: 12000
+Special Allowance: 8000
+Other Allowance: 5000
+Gross Salary: 60000
+
+DEDUCTIONS
+Provident Fund: 4200
+Professional Tax: 200
+Income Tax: 1600
+Total Deductions: 6000
+
+Net Salary: 54000
+
+Document Status: Synthetic Demo Document

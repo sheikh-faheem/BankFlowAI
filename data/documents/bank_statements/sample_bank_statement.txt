@@ -1,0 +1,31 @@
+
+DEMO NATIONAL BANK
+MONTHLY BANK STATEMENT
+
+Account Holder: Arjun Sharma
+Account Number: XXXX XXXX 4521
+Statement Period: October 2026
+
+Opening Balance: 45000
+
+TRANSACTIONS
+
+01-10-2026 | Opening Balance | 0 | 0
+02-10-2026 | Salary Credit | 54000 | 0
+03-10-2026 | House Rent | 0 | 15000
+05-10-2026 | Groceries | 0 | 4500
+07-10-2026 | Electricity Bill | 0 | 1800
+10-10-2026 | ATM Withdrawal | 0 | 5000
+12-10-2026 | Online Shopping | 0 | 3200
+15-10-2026 | Freelance Payment | 8000 | 0
+18-10-2026 | Insurance Premium | 0 | 2500
+20-10-2026 | Restaurant | 0 | 1800
+22-10-2026 | Mobile Bill | 0 | 999
+25-10-2026 | Fuel | 0 | 2500
+28-10-2026 | Medical Expense | 0 | 1200
+
+Total Credits: 62000
+Total Debits: 38499
+Closing Balance: 68501
+
+Document Status: Synthetic Demo Document

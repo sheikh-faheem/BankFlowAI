@@ -1,0 +1,11 @@
+
+{
+  "031f58b0-3801-4907-8ca2-d9e60f952f60": {
+    "customer_name": "Arjun Sharma",
+    "documents": {
+      "PAN": "data/documents/pan/sample_pan.txt",
+      "SALARY_SLIP": "data/documents/salary_slips/sample_salary_slip.txt",
+      "BANK_STATEMENT": "data/documents/bank_statements/sample_bank_statement.txt"
+    }
+  }
+}
