@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 
@@ -31,146 +30,171 @@ def get_decision_reasons(decision):
     )
 
 
+def _status_tone(value):
+    """Choose a restrained semantic colour for a result status."""
+    text = str(value or "").upper().replace("_", " ")
+    if any(word in text for word in ("APPROVED", "SUCCESS", "CLEAR", "NO ALERT", "LOW")):
+        return "success"
+    if any(word in text for word in ("HIGH", "REJECTED", "FAILED", "ERROR", "ALERT", "RISK")):
+        return "danger"
+    if any(word in text for word in ("PENDING", "MANUAL", "REVIEW", "INSUFFICIENT", "NOT FOUND", "NOT AVAILABLE")):
+        return "warning"
+    return "neutral"
+
+
+def _status_card(title, value, tone="neutral"):
+    """Render a compact glass status card with a coloured accent bar."""
+    tone = _status_tone(value) if tone == "auto" else tone
+    # (tint, text colour, accent)
+    palette = {
+        "success": ("rgba(220,252,231,.75)", "#166534", "#22c55e"),
+        "warning": ("rgba(254,243,199,.78)", "#92400e", "#f59e0b"),
+        "danger": ("rgba(254,226,226,.78)", "#991b1b", "#ef4444"),
+        "neutral": ("rgba(241,245,249,.80)", "#1e293b", "#94a3b8"),
+    }
+    bg, fg, accent = palette.get(tone, palette["neutral"])
+    safe_title = str(title).replace("<", "&lt;").replace(">", "&gt;")
+    safe_value = str(value).replace("<", "&lt;").replace(">", "&gt;")
+    st.markdown(
+        f"""
+        <div style="background:{bg};
+                    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+                    border:1px solid rgba(255,255,255,.9);
+                    border-left:5px solid {accent};border-radius:16px;
+                    padding:16px 18px;min-height:98px;margin-bottom:12px;
+                    box-shadow:0 8px 22px rgba(31,55,120,.09);">
+          <div style="font-size:13px;font-weight:600;color:#475569;margin-bottom:8px;">
+            {safe_title}
+          </div>
+          <div style="font-size:18px;font-weight:800;color:{fg};line-height:1.3;">
+            {safe_value}
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def render_assessment_results(assessment, loan_request=None):
-
     decision = assessment.get("final_decision", {})
+    if not isinstance(decision, dict):
+        decision = {}
     loan_request = loan_request or {}
-
     decision_status = get_decision_status(decision)
 
-    # =====================================================
-    # 1. MAIN RESULTS
-    # =====================================================
+    # -----------------------------------------------------
+    # Visual styling scoped to the assessment results
+    # (metric / expander / container glass styling comes
+    #  from the global styles in app.py)
+    # -----------------------------------------------------
+    st.markdown(
+        """
+        <style>
+        .bf-section-kicker {color:#2f5bea;font-size:13px;font-weight:800;
+            margin:6px 0 4px;}
+        .bf-decision {border-radius:18px;padding:20px 24px;margin:8px 0 20px;
+            border:1px solid rgba(255,255,255,.9);
+            -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+            box-shadow:0 10px 28px rgba(31,55,120,.12);}
+        .bf-decision-title {font-size:21px;font-weight:800;margin-bottom:6px;
+            letter-spacing:-0.01em;}
+        .bf-decision-copy {font-size:14px;line-height:1.6;color:#334155;}
+        .bf-panel {background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);
+            border-radius:16px;padding:16px 18px;margin:8px 0 16px;}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
+    # =====================================================
+    # 1. RECOMMENDATION
+    # =====================================================
     st.divider()
-    st.header("📊 Loan Assessment Results")
+    st.markdown('<div class="bf-section-kicker">Assessment outcome</div>', unsafe_allow_html=True)
 
-    if decision_status == "APPROVED":
-        st.success("✅ Loan Recommendation: APPROVED")
-
-    elif decision_status == "REJECTED":
-        st.error("❌ Loan Recommendation: REJECTED")
-
-    elif decision_status == "MANUAL_REVIEW":
-        st.warning("⚠️ Loan Recommendation: MANUAL REVIEW")
-
-    else:
-        st.info(f"Loan Recommendation: {decision_status}")
+    # (background, title colour, accent bar, title, copy)
+    decision_copy = {
+        "APPROVED": ("rgba(220,252,231,.78)", "#166534", "#22c55e",
+                     "Recommendation: Approved", "The assessment indicates that the application may proceed, subject to the bank's normal approval controls."),
+        "REJECTED": ("rgba(254,226,226,.80)", "#991b1b", "#ef4444",
+                     "Recommendation: Rejected", "The assessment indicates material concerns. A credit officer should review the supporting findings and applicable policy."),
+        "MANUAL_REVIEW": ("rgba(254,243,199,.82)", "#92400e", "#f59e0b",
+                          "Recommendation: Manual review required", "The assessment contains items that need further verification or an authorised credit officer's judgement."),
+    }
+    bg, fg, accent, decision_title, decision_text = decision_copy.get(
+        decision_status,
+        ("rgba(241,245,249,.82)", "#1e293b", "#94a3b8",
+         f"Recommendation: {decision_status.replace('_', ' ').title()}",
+         "Review the assessment details before proceeding.")
+    )
+    st.markdown(
+        f"""
+        <div class="bf-decision" style="background:{bg};border-left:6px solid {accent};">
+          <div class="bf-decision-title" style="color:{fg};">{decision_title}</div>
+          <div class="bf-decision-copy">{decision_text}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     # =====================================================
     # 2. LOAN SUMMARY
     # =====================================================
-
+    st.markdown('<div class="bf-section-kicker">Loan at a glance</div>', unsafe_allow_html=True)
     col1, col2, col3 = st.columns(3)
-
     with col1:
-        st.metric(
-            "Requested Amount",
-            format_currency(loan_request.get("amount", 0))
-        )
-
+        st.metric("Requested amount", format_currency(loan_request.get("amount", 0)))
     with col2:
-        st.metric(
-            "Loan Tenure",
-            f"{loan_request.get('tenure', 0)} Months"
-        )
-
-    agent_keys = [
-        "kyc",
-        "credit_risk",
-        "repayment",
-        "fraud",
-        "salary",
-        "bank_statement",
-        "cersai"
-    ]
-
-    agent_count = sum(
-        isinstance(assessment.get(key), dict)
-        for key in agent_keys
-    )
-
+        st.metric("Loan tenure", f"{loan_request.get('tenure', 0)} months")
+    agent_keys = ["kyc", "credit_risk", "repayment", "fraud", "salary", "bank_statement", "cersai"]
+    agent_count = sum(isinstance(assessment.get(key), dict) for key in agent_keys)
     with col3:
-        st.metric("Assessment Components", f"{agent_count} / 7")
+        st.metric("Assessment components", f"{agent_count} / 7")
 
     # =====================================================
-    # 3. AGENT OVERVIEW
+    # 3. COMPONENT STATUS GRID
     # =====================================================
-
-    st.subheader("🔍 Agent Assessment Overview")
-
+    st.markdown('<div class="bf-section-kicker">Assessment breakdown</div>', unsafe_allow_html=True)
+    st.subheader("Seven assessment components")
     agents = [
-        ("KYC Verification", "kyc", "kyc_status"),
-        ("Credit Risk", "credit_risk", "risk_level"),
-        ("Repayment History", "repayment", "repayment_status"),
-        ("Fraud Assessment", "fraud", "fraud_status"),
-        ("Salary Verification", "salary", "status"),
-        ("Bank Statement", "bank_statement", "status"),
-        ("CERSAI Registry (Simulated)", "cersai", "status")
+        ("KYC verification", "kyc", "kyc_status"),
+        ("Credit risk", "credit_risk", "risk_level"),
+        ("Repayment history", "repayment", "repayment_status"),
+        ("Fraud assessment", "fraud", "fraud_status"),
+        ("Salary verification", "salary", "status"),
+        ("Bank statement", "bank_statement", "status"),
+        ("CERSAI registry · simulated", "cersai", "status"),
     ]
-
     columns = st.columns(3)
-
     for index, (title, key, status_key) in enumerate(agents):
-
         result = assessment.get(key, {})
-
         if not isinstance(result, dict):
             result = {}
-
-        status = result.get(status_key, "NOT AVAILABLE")
-
+        status = str(result.get(status_key, "NOT AVAILABLE")).replace("_", " ").title()
         with columns[index % 3]:
-            st.markdown(f"**{title}**")
-            st.info(str(status).replace("_", " ").title())
+            _status_card(title, status, "auto")
 
     # =====================================================
     # 4. CIBIL BUREAU SNAPSHOT (SIMULATED)
     # =====================================================
-
     credit_result = assessment.get("credit_risk", {})
     if not isinstance(credit_result, dict):
         credit_result = {}
-
-    st.subheader("🏦 CIBIL Credit Bureau Snapshot")
-
+    st.markdown('<div class="bf-section-kicker">Credit bureau information</div>', unsafe_allow_html=True)
+    st.subheader("CIBIL credit bureau snapshot")
     cibil_col1, cibil_col2, cibil_col3 = st.columns(3)
+    cibil_col1.metric("CIBIL credit score", credit_result.get("credit_score", "N/A"))
+    cibil_col2.metric("Credit bureau", credit_result.get("cibil_bureau", "CIBIL"))
+    cibil_col3.metric("Credit risk level", str(credit_result.get("risk_level", "N/A")).replace("_", " ").title())
 
-    cibil_col1.metric(
-        "CIBIL Credit Score",
-        credit_result.get("credit_score", "N/A")
-    )
-
-    cibil_col2.metric(
-        "Credit Bureau",
-        credit_result.get("cibil_bureau", "CIBIL")
-    )
-
-    cibil_col3.metric(
-        "Credit Risk Level",
-        credit_result.get("risk_level", "N/A")
-    )
-
-    st.write(
-        "**Bureau Reference ID:**",
-        credit_result.get("cibil_reference_id", "N/A")
-    )
-    st.write(
-        "**Data Source:**",
-        credit_result.get("cibil_source", "N/A")
-    )
-
-    if credit_result.get("is_simulated"):
-        st.info(
-            "Simulated CIBIL bureau response. This demonstration uses "
-            "mock credit-bureau data and does not connect to live CIBIL "
-            "or another credit bureau."
-        )
-    elif not credit_result:
-        st.warning(
-            "Credit bureau details are not available in this assessment. "
-            "Run a new assessment to retrieve the available mock bureau data."
-        )
+    with st.container(border=True):
+        st.markdown('<div class="bf-glass-marker"></div>', unsafe_allow_html=True)
+        st.write("**Bureau reference ID**", credit_result.get("cibil_reference_id", "N/A"))
+        st.write("**Data source**", credit_result.get("cibil_source", "N/A"))
+        if credit_result.get("is_simulated"):
+            st.caption("Demo data: this is a simulated CIBIL-style response and is not connected to a live credit bureau.")
+        elif not credit_result:
+            st.warning("Credit bureau details are not available in this assessment. Run a new assessment to retrieve the available mock bureau data.")
 
     # =====================================================
     # 5. DETAILED AGENT ANALYSIS
@@ -535,28 +559,19 @@ def render_assessment_results(assessment, loan_request=None):
     # 5. DECISION EXPLANATION
     # =====================================================
 
-    st.subheader("📝 Decision Explanation")
+    st.subheader("Decision explanation")
 
     reasons = get_decision_reasons(decision)
 
     if reasons:
-
         for reason in reasons:
             st.warning(reason)
-
     elif decision_status == "APPROVED":
-
-        st.success(
-            "No review reasons were returned by the decision engine."
-        )
-
+        st.success("No review reasons were returned by the decision engine.")
     else:
+        st.info("No decision explanation was returned.")
 
-        st.info(
-            "No decision explanation was returned."
-        )
-
-    with st.expander("View Complete Decision Output"):
+    with st.expander("View complete decision output"):
         st.json(decision)
 
     st.caption(

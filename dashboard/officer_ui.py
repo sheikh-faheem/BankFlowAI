@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import html
@@ -12,6 +11,8 @@ from utils.bigquery_client import (
 
 # =========================================================
 # 1. OFFICER DASHBOARD STYLING
+# (metrics, expanders, forms and tables are styled globally
+#  in app.py; only officer-specific components live here)
 # =========================================================
 
 def apply_officer_styles():
@@ -21,34 +22,36 @@ def apply_officer_styles():
         <style>
 
         .officer-muted {
-            color: #64748b !important;
+            color: #4a5b78 !important;
             font-size: 14px;
             line-height: 1.6;
         }
 
         .agent-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 20px;
-            min-height: 110px;
-            margin-bottom: 12px;
-            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
+            background: rgba(255, 255, 255, 0.62);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            backdrop-filter: blur(16px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 18px;
+            padding: 20px 22px;
+            min-height: 112px;
+            margin-bottom: 14px;
+            box-shadow: 0 10px 28px rgba(31, 55, 120, 0.10);
         }
 
         .agent-title {
             font-size: 14px;
-            font-weight: 650;
-            color: #334155 !important;
+            font-weight: 700;
+            color: #2b3d5c !important;
             margin-bottom: 16px;
         }
 
         .status-pill {
             display: inline-block;
-            padding: 7px 13px;
-            border-radius: 7px;
-            font-size: 12px;
-            font-weight: 650;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
         }
 
         .status-success {
@@ -72,56 +75,54 @@ def apply_officer_styles():
         }
 
         .reason-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-left: 4px solid #d99a16;
-            border-radius: 9px;
-            padding: 16px 18px;
-            margin-bottom: 10px;
-            color: #334155 !important;
-            font-size: 14px;
-            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.66);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-left: 5px solid #f59e0b;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            color: #1e293b !important;
+            font-size: 14.5px;
+            line-height: 1.65;
+            box-shadow: 0 8px 22px rgba(31, 55, 120, 0.08);
         }
 
         .reason-number {
-            color: #64748b;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: #2f5bea;
+            font-size: 12.5px;
+            font-weight: 800;
             margin-bottom: 5px;
         }
 
         .section-description {
-            color: #64748b !important;
-            font-size: 13px;
+            color: #4a5b78 !important;
+            font-size: 13.5px;
             margin-bottom: 15px;
         }
 
-        div[data-testid="stExpander"] {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            margin-bottom: 9px;
+        .officer-reco {
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin: 6px 0 12px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 10px 28px rgba(31, 55, 120, 0.12);
         }
 
-        div[data-testid="stExpander"] summary {
-            color: #17365d !important;
-            font-weight: 600;
+        .officer-reco-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #475569 !important;
+            margin-bottom: 4px;
         }
 
-        div[data-testid="stForm"] {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 22px;
-        }
-
-        div[data-testid="stMetric"] {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            padding: 16px;
-            border-radius: 10px;
+        .officer-reco-value {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
         }
 
         </style>
@@ -158,29 +159,32 @@ def get_ai_recommendation(decision):
 
 def render_recommendation(recommendation):
 
-    if recommendation == "APPROVED":
+    # (background, text colour, accent bar)
+    tones = {
+        "APPROVED": ("rgba(220,252,231,.80)", "#166534", "#22c55e"),
+        "REJECTED": ("rgba(254,226,226,.82)", "#991b1b", "#ef4444"),
+        "MANUAL_REVIEW": ("rgba(254,243,199,.84)", "#92400e", "#f59e0b"),
+    }
 
-        st.success(
-            f"AI Recommendation: {recommendation}"
-        )
+    bg, fg, accent = tones.get(
+        recommendation,
+        ("rgba(219,234,254,.82)", "#1e40af", "#3b82f6")
+    )
 
-    elif recommendation == "REJECTED":
+    safe_value = html.escape(str(recommendation))
 
-        st.error(
-            f"AI Recommendation: {recommendation}"
-        )
-
-    elif recommendation == "MANUAL_REVIEW":
-
-        st.warning(
-            f"AI Recommendation: {recommendation}"
-        )
-
-    else:
-
-        st.info(
-            f"AI Recommendation: {recommendation}"
-        )
+    st.markdown(
+        f"""
+        <div class="officer-reco"
+             style="background:{bg};border-left:6px solid {accent};">
+            <div class="officer-reco-label">AI Recommendation</div>
+            <div class="officer-reco-value" style="color:{fg};">
+                {safe_value}
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 def get_status_style(status):
