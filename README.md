@@ -1,57 +1,68 @@
 
 # BankFlow AI
-### Agentic AI-Powered Personal Loan Approval Demo
+### Agentic AI-Powered Personal Loan Assessment Platform
 
-An intelligent, workflow-driven personal loan assessment prototype designed to demonstrate how AI-assisted decision support and automated evaluation workflows can streamline the personal loan assessment process.
+An intelligent, multi-agent loan assessment prototype designed to demonstrate how AI-assisted workflows can streamline personal loan evaluation through coordinated verification, financial assessment, risk identification, and human-in-the-loop decision-making.
+
+<p align="center">
+
+**Automated Assessment | Financial Risk Analysis | Explainable Recommendations | Human Oversight**
+
+</p>
 
 ---
 
 ## 1. Project Overview
 
-BankFlow AI is a prototype demonstrating how an AI-assisted loan assessment workflow can help financial institutions evaluate personal loan applications more efficiently, consistently, and transparently.
+BankFlow AI is an Agentic AI-inspired personal loan assessment platform developed to demonstrate how coordinated assessment components can support financial institutions in evaluating personal loan applications.
 
-Traditional personal loan processing involves multiple verification and assessment activities, including applicant information validation, identity checks, credit evaluation, income assessment, existing obligation analysis, and risk review.
+Traditional loan processing involves multiple activities, including applicant information validation, KYC verification, credit assessment, income verification, bank statement analysis, repayment capacity evaluation, and fraud risk identification.
 
-These activities may involve multiple teams and systems, resulting in fragmented workflows, repetitive manual checks, and delays in decision-making.
+These activities often involve multiple teams and systems, resulting in fragmented workflows, repetitive manual checks, and delays in decision-making.
 
-BankFlow AI addresses this challenge through a centralized assessment interface that organizes applicant information, executes predefined evaluation rules, consolidates assessment results, and presents an explainable recommendation for review by a credit officer.
+BankFlow AI addresses these challenges through a centralized assessment platform that coordinates specialized assessment components, consolidates their outputs, identifies potential risk indicators, and presents an explainable loan assessment for credit officer review.
 
-**Important:** This is a demonstration prototype using synthetic applicant data, rule-based assessment logic, and simulated external verification responses. It is not a production banking application and does not connect to live banking, credit bureau, or government systems.
+The solution demonstrates how an organized, modular assessment workflow can improve operational efficiency, transparency, and consistency.
+
+> **Note:** BankFlow AI is a demonstration prototype. It uses synthetic applicant data, predefined assessment logic, and simulated external verification responses. It does not connect to live banking, credit bureau, or government verification systems.
 
 ---
 
 ## 2. Business Problem
 
-Personal loan processing typically requires lenders to evaluate several factors before making a lending decision.
+Personal loan approval requires financial institutions to evaluate several aspects of an applicant's financial profile before making a lending decision.
 
-Common challenges include:
+Common operational challenges include:
 
-- **Fragmented verification:** Applicant information and verification results may be distributed across different workflows.
-- **Manual assessment:** Credit teams spend time reviewing income, liabilities, eligibility, and supporting information.
-- **Inconsistent evaluation:** Different assessment processes can lead to variations in how applications are reviewed.
-- **Limited transparency:** Understanding why an application was flagged or recommended for review can be difficult.
-- **Operational delays:** Repeated checks and manual coordination can increase processing time.
-- **Risk exposure:** Incomplete information, repayment concerns, and potential inconsistencies require careful assessment.
+- **Fragmented verification:** Applicant information and verification results may be distributed across different systems and workflows.
+- **Manual document assessment:** Reviewing salary slips, bank statements, and supporting documents requires considerable effort.
+- **Income verification challenges:** Declared income may need to be compared against actual salary credits and banking transactions.
+- **Credit risk assessment:** Existing obligations and repayment capacity must be evaluated before determining loan eligibility.
+- **Fraud detection:** Inconsistencies in applicant information and suspicious financial activity require additional investigation.
+- **Limited transparency:** Credit officers need clear explanations of assessment outcomes and identified risks.
+- **Operational delays:** Repeated checks and coordination between departments can increase processing time.
 
-BankFlow AI demonstrates how a structured, automated assessment workflow can help address these operational challenges.
+BankFlow AI demonstrates how a coordinated assessment workflow can address these challenges by organizing verification activities and consolidating their results.
 
 ---
 
 ## 3. Proposed Solution
 
-BankFlow AI provides a centralized interface for evaluating personal loan applications.
+BankFlow AI provides a centralized platform for assessing personal loan applications through coordinated assessment components.
 
-The prototype brings together applicant information, predefined assessment components, simulated verification results, and a consolidated assessment summary.
+The system brings together applicant information, financial data, verification results, predefined business rules, and risk indicators to generate a consolidated assessment.
 
-The system is designed to:
+### Key objectives
 
-1. Capture and display applicant information.
-2. Evaluate application details against predefined eligibility and risk rules.
-3. Assess income and repayment capacity.
-4. Review existing financial obligations.
-5. Identify inconsistencies and potential risk indicators.
-6. Consolidate assessment outcomes into a structured report.
-7. Present an explainable recommendation for credit officer review.
+1. Organize applicant and loan application information.
+2. Coordinate multiple specialized assessment components.
+3. Evaluate identity and KYC-related information.
+4. Verify income using financial information and supporting documents.
+5. Analyze bank statements and cash flow patterns.
+6. Assess credit profile and repayment capacity.
+7. Identify potential fraud indicators and financial inconsistencies.
+8. Consolidate assessment outcomes into a structured report.
+9. Present an explainable recommendation for credit officer review.
 
 The final lending decision remains with the authorized human credit officer.
 
@@ -59,139 +70,189 @@ The final lending decision remains with the authorized human credit officer.
 
 ## 4. Key Features
 
-### 4.1 Applicant Assessment
+### 4.1 Applicant and Loan Assessment
 
-- Structured presentation of personal loan applicant information.
-- Review of applicant profile and financial details.
-- Assessment of relevant eligibility parameters.
-- Centralized application-level assessment.
-
-### 4.2 Automated Evaluation Workflow
-
-- Execution of predefined assessment rules.
-- Evaluation of multiple loan-related parameters.
-- Consolidation of individual assessment results.
-- Identification of potential exceptions and risk indicators.
-
-### 4.3 Income and Repayment Assessment
-
-- Income-related eligibility evaluation.
-- Review of existing financial obligations.
-- Assessment of repayment capacity.
-- Debt and obligation-related checks.
-
-### 4.4 Simulated External Verification
-
-The prototype demonstrates external verification stages through simulated responses, including:
-
-- Credit bureau verification (CIBIL-style simulation).
-- CERSAI-related verification simulation.
-- Other relevant verification outcomes represented within the demo workflow.
-
-These integrations are simulated and do not retrieve live information from external institutions.
-
-### 4.5 Risk Identification
-
-- Identification of potential inconsistencies.
-- Rule-based risk flagging.
-- Highlighting of assessment exceptions.
-- Consolidated risk assessment results.
-
-### 4.6 Credit Officer Review
-
+- Centralized applicant information.
+- Structured loan application review.
+- Evaluation of relevant eligibility parameters.
 - Consolidated application assessment.
-- Visibility into individual evaluation outcomes.
-- Explanation of identified concerns.
-- Human review before the final approval or rejection decision.
+
+### 4.2 Coordinated Assessment Components
+
+The platform uses specialized components to demonstrate different stages of personal loan assessment.
+
+These include:
+
+- KYC assessment.
+- PAN validation.
+- Credit profile assessment.
+- Credit risk evaluation.
+- Salary and income verification.
+- Salary slip analysis.
+- Bank statement assessment.
+- Cash flow analysis.
+- Repayment capacity assessment.
+- Fraud risk assessment.
+- CERSAI-related verification simulation.
+
+### 4.3 Income and Financial Assessment
+
+- Review of declared applicant income.
+- Salary slip assessment.
+- Salary credit verification.
+- Analysis of banking transactions.
+- Assessment of existing financial obligations.
+- Repayment capacity evaluation.
+
+### 4.4 Credit and Risk Assessment
+
+- Credit profile assessment.
+- Credit-related risk evaluation.
+- Identification of financial inconsistencies.
+- Detection of potential risk indicators.
+- Consolidation of assessment results.
+
+### 4.5 Fraud and Verification Checks
+
+- KYC-related validation.
+- PAN validation demonstration.
+- Fraud indicator assessment.
+- Simulated external verification responses.
+- Identification of potential application inconsistencies.
+
+### 4.6 Consolidated Decision Support
+
+- Combined assessment results.
+- Visibility into individual assessment outcomes.
+- Identification of flagged parameters.
+- Structured risk summary.
+- Explainable recommendation.
+- Human credit officer review.
 
 ---
 
 ## 5. Loan Assessment Workflow
 
-The following workflow illustrates the assessment process demonstrated by BankFlow AI.
+BankFlow AI demonstrates a coordinated assessment workflow in which multiple specialized components evaluate different aspects of a loan application.
 
 ```text
-             Loan Application
-                    |
-                    v
-          Applicant Information
-                    |
-                    v
-          Application Validation
-                    |
-                    v
-       Multiple Assessment Components
-                    |
-        +-----------+-----------+
-        |           |           |
-        v           v           v
-      KYC        Credit       Income
-   Simulation  Assessment   Assessment
-        |           |           |
-        +-----------+-----------+
-                    |
-                    v
-          Financial Assessment
-                    |
-                    v
-         Risk and Rule Evaluation
-                    |
-                    v
-       Simulated External Checks
-                    |
-                    v
-        Consolidated Assessment
-                    |
-                    v
-         Credit Officer Review
-                    |
-          +---------+---------+
-          |                   |
-          v                   v
-       Approve              Reject
-          |                   |
-          +---------+---------+
-                    |
-                    v
-              Final Outcome
+                LOAN APPLICATION
+                       |
+                       v
+             APPLICANT INFORMATION
+                       |
+                       v
+             APPLICATION VALIDATION
+                       |
+                       v
+              ASSESSMENT WORKFLOW
+                       |
+       +---------------+---------------+
+       |               |               |
+       v               v               v
+   KYC AND PAN      CREDIT PROFILE    INCOME
+   ASSESSMENT       ASSESSMENT        ASSESSMENT
+       |               |               |
+       v               v               v
+   IDENTITY         CREDIT RISK      SALARY SLIP
+   VALIDATION       EVALUATION       VERIFICATION
+       |               |               |
+       +---------------+---------------+
+                       |
+                       v
+              BANK STATEMENT ANALYSIS
+                       |
+                       v
+                CASH FLOW ANALYSIS
+                       |
+                       v
+              REPAYMENT ASSESSMENT
+                       |
+                       v
+               FRAUD RISK ANALYSIS
+                       |
+                       v
+             EXTERNAL CHECK SIMULATION
+                       |
+                       v
+             CONSOLIDATED ASSESSMENT
+                       |
+                       v
+               CREDIT OFFICER REVIEW
+                       |
+                +------+------+
+                |             |
+                v             v
+             APPROVE        REJECT
+                |             |
+                +------+------+
+                       |
+                       v
+                 FINAL OUTCOME
 ```
 
-The workflow is intended to demonstrate coordinated assessment and decision support. The prototype does not independently authorize or disburse loans.
+The workflow is designed to demonstrate coordinated assessment and decision support. Automated assessment results do not independently authorize or disburse loans.
 
 ---
 
 ## 6. System Architecture
 
-BankFlow AI follows a modular architecture that separates the user interface, application logic, assessment components, and data layer.
+BankFlow AI follows a modular architecture that separates the presentation layer, assessment components, application services, utilities, and data layer.
 
 ### Architecture Components
 
 **1. Presentation Layer**
-- Streamlit-based application interface.
-- Applicant and loan assessment views.
-- Assessment results and summary presentation.
 
-**2. Application Layer**
-- Application workflow coordination.
-- Assessment execution.
-- Rule evaluation and result consolidation.
+Responsible for displaying the application interface and assessment results.
 
-**3. Assessment Layer**
-- Applicant eligibility checks.
-- Income and repayment assessment.
-- Credit-related assessment.
-- Risk and exception identification.
-- Simulated verification components.
+- Streamlit-based interface.
+- Dashboard components.
+- Applicant assessment views.
+- Assessment summaries.
+
+**2. Agent and Assessment Layer**
+
+Responsible for executing specialized assessment activities.
+
+- Applicant verification.
+- Credit profile evaluation.
+- Income and salary assessment.
+- Bank statement analysis.
+- Cash flow evaluation.
+- Repayment assessment.
+- Fraud risk identification.
+
+**3. Services Layer**
+
+Coordinates application-level processing and supporting operations.
+
+- Assessment service functions.
+- Verification-related processing.
+- Data processing operations.
+- Workflow support.
 
 **4. Data Layer**
-- Synthetic applicant and loan information.
-- BigQuery-based data demonstration.
-- Structured assessment inputs and outputs.
 
-**5. Human Review Layer**
-- Consolidated assessment presentation.
-- Credit officer review.
-- Final decision authority.
+Manages the synthetic information used in the demonstration.
+
+- Applicant information.
+- Loan application records.
+- Financial and transaction data.
+- Supporting assessment data.
+- BigQuery-based data demonstration.
+
+**5. Utilities Layer**
+
+Provides reusable functions and supporting logic.
+
+- Data processing.
+- Calculations.
+- Validation.
+- Shared application utilities.
+
+**6. Human Review Layer**
+
+Presents the consolidated assessment for review by the authorized credit officer, who retains final decision authority.
 
 ---
 
@@ -203,33 +264,36 @@ BankFlow AI follows a modular architecture that separates the user interface, ap
 | Streamlit | Interactive web application interface |
 | Google BigQuery | Data storage and querying demonstration |
 | SQL | Structured data querying |
+| Modular assessment components | Specialized loan evaluation activities |
 | Rule-Based Evaluation | Predefined eligibility and risk assessment |
-| Simulated Verification | Demonstration of external verification workflows |
-| Git & GitHub | Version control and project repository |
-
-*Update this table if your final implementation uses additional technologies or different components.*
+| Git | Version control |
+| GitHub | Source code management and repository hosting |
 
 ---
 
 ## 8. Data and Assessment Approach
 
-The demonstration uses synthetic applicant information to represent personal loan applications.
+The demonstration uses synthetic applicant and financial information to represent personal loan applications.
 
-The assessment process applies predefined rules to evaluate relevant applicant and financial attributes.
+The assessment process evaluates relevant applicant and financial attributes using predefined logic and specialized assessment components.
 
-Typical assessment dimensions include:
+### Assessment dimensions
 
 - Applicant eligibility.
-- Income-related parameters.
+- Identity and KYC-related information.
+- Credit profile.
+- Declared income.
+- Salary slip information.
+- Bank statement transactions.
+- Cash flow patterns.
 - Existing financial obligations.
 - Repayment capacity.
-- Credit-related indicators.
+- Fraud indicators.
 - Verification outcomes.
-- Risk flags and exceptions.
 
-Individual assessment results are consolidated to provide a structured view of the application.
+The individual assessment results are consolidated to provide a structured view of the application.
 
-The rules and thresholds used in the prototype are demonstration logic. They should not be interpreted as actual bank underwriting policies or universal lending criteria.
+The rules and thresholds used in the prototype are demonstration logic and should not be interpreted as actual bank underwriting policies or universal lending criteria.
 
 ---
 
@@ -237,11 +301,11 @@ The rules and thresholds used in the prototype are demonstration logic. They sho
 
 BankFlow AI follows a human-in-the-loop approach.
 
-Automated assessment can assist with repetitive checks, organize information, identify potential concerns, and provide decision-support recommendations.
+Automated assessment components help organize applicant information, perform predefined checks, identify potential concerns, and consolidate assessment outcomes.
 
-However, automated results are not treated as a substitute for responsible lending decisions.
+However, automated recommendations are not treated as a replacement for responsible lending decisions.
 
-The credit officer retains responsibility for reviewing the available information and making the final approval or rejection decision.
+The authorized credit officer remains responsible for reviewing the assessment and making the final approval or rejection decision.
 
 This approach supports:
 
@@ -253,70 +317,109 @@ This approach supports:
 
 ---
 
-## 10. Project Structure
+## 10. Repository Structure
 
-The repository can be organized as follows:
+The project is organized into modular directories and supporting scripts.
 
 ```text
-BankFlow-AI/
+BankFlowAI/
 │
-├── app.py
+├── .streamlit/
 │
-├── pages/
-│   ├── dashboard.py
-│   └── assessment.py
+├── agents/
 │
-├── components/
-│   ├── applicant_details.py
-│   ├── assessment_results.py
-│   └── workflow.py
-│
-├── utils/
-│   ├── rules.py
-│   ├── calculations.py
-│   └── data_loader.py
+├── dashboard/
 │
 ├── data/
-│   └── sample_data.csv
 │
-├── assets/
-│   └── images/
+├── services/
+│
+├── utils/
+│
+├── .gitignore
 │
 ├── requirements.txt
-├── .gitignore
+│
+├── add_arjun_credit_profile.py
+├── create_customer_demo_view.py
+├── generate_accounts.py
+├── generate_credit_scores.py
+├── generate_data.py
+├── generate_fraud_alerts.py
+├── generate_kyc_documents.py
+├── generate_loan_applications.py
+├── generate_loans.py
+├── generate_repayments.py
+├── generate_transactions.py
+├── update_customer_income.py
+│
+├── test_bank_statement.py
+├── test_bank_statement_agent.py
+├── test_cash_flow.py
+├── test_cersai_service.py
+├── test_connection.py
+├── test_credit_profile.py
+├── test_credit_risk.py
+├── test_document_processor.py
+├── test_fraud_agent.py
+├── test_kyc_agent.py
+├── test_loan_orchestrator.py
+├── test_pan_validation.py
+├── test_repayment_agent.py
+├── test_salary_agent.py
+├── test_salary_slip.py
+├── test_salary_validation.py
+│
+├── requirements.txt
 └── README.md
 ```
 
-**Note:** This is an illustrative structure. Adjust the file and folder names to match the actual repository. Do not create empty folders solely to match this example.
+### Directory Description
+
+| Directory / File | Description |
+|---|---|
+| `.streamlit/` | Streamlit application configuration |
+| `agents/` | Specialized loan assessment components |
+| `dashboard/` | Application dashboard and user interface |
+| `data/` | Data-related resources used by the application |
+| `services/` | Supporting application and processing services |
+| `utils/` | Reusable helper functions and utilities |
+| `generate_*.py` | Scripts for generating synthetic banking and applicant data |
+| `test_*.py` | Test scripts for assessment components and supporting services |
+| `requirements.txt` | Python dependencies |
+| `.gitignore` | Files and folders excluded from version control |
+
+*The repository structure above reflects the project files and folders currently listed in the GitHub repository.*
 
 ---
 
 ## 11. Installation and Setup
 
-Follow these steps to run the application locally.
+Follow these steps to run BankFlow AI locally.
 
 ### Prerequisites
 
 Ensure the following are installed:
 
-- Python 3.10 or later (subject to package compatibility).
+- Python 3.10 or later, subject to dependency compatibility.
 - pip.
 - Git.
-- A Google Cloud project and BigQuery access, if running the BigQuery-connected functionality.
 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/sheikh-faheem/BankFlowAI.git
 ```
 
 Navigate into the project directory:
 
 ```bash
-cd BankFlow-AI
+cd BankFlowAI
 ```
 
 ### Step 2: Create a Virtual Environment
+
+Create an isolated Python environment:
 
 ```bash
 python -m venv venv
@@ -338,103 +441,130 @@ source venv/bin/activate
 
 ### Step 3: Install Dependencies
 
+Install the required Python packages:
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Configure Environment Variables
+### Step 4: Run the Application
 
-If the application requires environment variables, create a `.env` file in the project root.
-
-Example:
-
-```env
-GOOGLE_CLOUD_PROJECT=your-project-id
-BIGQUERY_DATASET=your-dataset-name
-```
-
-Replace the example values with your actual configuration.
-
-Do not commit credentials, private keys, access tokens, or service account JSON files to GitHub.
-
-### Step 5: Configure Google BigQuery
-
-If BigQuery integration is enabled in your implementation:
-
-1. Create or select a Google Cloud project.
-2. Enable the BigQuery API.
-3. Configure the required dataset and tables.
-4. Set up the appropriate authentication.
-5. Grant the required permissions.
-6. Verify that the application can access the configured resources.
-
-For local development, Google Cloud authentication may be configured using:
+Launch the Streamlit application using its main entry-point file:
 
 ```bash
-gcloud auth application-default login
+streamlit run <path-to-main-streamlit-file.py>
 ```
 
-The exact authentication method depends on the application's implementation and deployment environment.
+Replace the placeholder with the actual Streamlit entry-point file located in the `dashboard/` directory.
 
-### Step 6: Run the Application
+Once the application starts, Streamlit will display a local URL in the terminal.
 
-```bash
-streamlit run app.py
-```
-
-The application should open in your default browser.
-
-If it does not open automatically, navigate to:
+Open the displayed URL in your browser. The default local address is:
 
 ```text
 http://localhost:8501
 ```
 
+### Step 5: Explore the Demo
+
+After launching the application:
+
+1. Open the BankFlow AI dashboard.
+2. Explore the available applicant and loan assessment interface.
+3. Select or review the available sample applicant data.
+4. Initiate or explore the assessment workflow.
+5. Review the individual assessment results.
+6. Examine the identified risk indicators and verification outcomes.
+7. Review the consolidated assessment summary.
+8. Examine the recommendation presented for credit officer review.
+
+**Note:** The application uses synthetic demonstration data and simulated verification responses. The exact navigation and available actions depend on the implemented application version.
+
 ---
 
-## 12. How to Use the Application
+## 12. Data Generation and Testing
 
-1. Launch the Streamlit application.
-2. Open the available dashboard or loan assessment interface.
-3. Select or load a sample applicant, depending on the implemented interface.
-4. Review the applicant's personal and financial information.
-5. Initiate or view the assessment workflow.
-6. Review the individual assessment results.
-7. Examine any identified risk indicators or exceptions.
-8. Review the consolidated assessment summary.
-9. Use the presented information to understand the recommendation.
-10. Treat the final decision as a human credit officer responsibility.
+The repository includes supporting Python scripts for generating synthetic banking and applicant information.
 
-The exact navigation and available actions depend on the deployed application version.
+### Data Generation Scripts
+
+| Script | Purpose |
+|---|---|
+| `generate_data.py` | Generates demonstration data |
+| `generate_accounts.py` | Generates account-related data |
+| `generate_credit_scores.py` | Generates credit score data |
+| `generate_fraud_alerts.py` | Generates fraud alert data |
+| `generate_kyc_documents.py` | Generates KYC-related demonstration data |
+| `generate_loan_applications.py` | Generates loan application records |
+| `generate_loans.py` | Generates loan-related data |
+| `generate_repayments.py` | Generates repayment records |
+| `generate_transactions.py` | Generates transaction records |
+| `add_arjun_credit_profile.py` | Adds a demonstration credit profile |
+| `create_customer_demo_view.py` | Creates a customer demonstration view |
+| `update_customer_income.py` | Updates demonstration customer income information |
+
+These scripts support the creation and modification of synthetic data used in the prototype.
+
+### Test Scripts
+
+The repository also contains test scripts covering different assessment components and supporting services.
+
+Examples include:
+
+- Bank statement assessment.
+- Cash flow analysis.
+- CERSAI service simulation.
+- Credit profile assessment.
+- Credit risk evaluation.
+- Document processing.
+- Fraud assessment.
+- KYC assessment.
+- Loan orchestration.
+- PAN validation.
+- Repayment assessment.
+- Salary assessment.
+- Salary slip processing.
+- Salary validation.
+
+Individual test scripts can be executed using:
+
+```bash
+python test_file_name.py
+```
+
+Replace `test_file_name.py` with the specific test script you want to execute.
 
 ---
 
 ## 13. Security and Data Considerations
 
-The prototype is designed for demonstration and evaluation purposes.
+BankFlow AI is designed for demonstration and evaluation purposes.
 
 - Synthetic applicant data is used.
 - No real customer banking information should be uploaded.
 - External verification responses are simulated.
-- Credentials must be stored securely.
-- Production deployment would require authentication and authorization controls.
-- Sensitive financial information would require appropriate encryption and access controls.
+- Credentials and sensitive configuration must be stored securely.
+- Production deployment would require appropriate authentication and authorization controls.
+- Sensitive financial information would require encryption and access controls.
 - Audit logging and regulatory compliance would need to be implemented and validated before production use.
 
 ---
 
 ## 14. Current Scope and Limitations
 
-BankFlow AI is a proof-of-concept application, not a production-grade lending platform.
+BankFlow AI is a proof-of-concept application and is not a production-grade lending platform.
 
-| Area | Current Demonstration Scope |
+| Area | Demonstration Scope |
 |---|---|
-| Applicant data | Synthetic data |
-| Loan assessment | Predefined evaluation logic |
-| External verification | Simulated responses |
-| Credit bureau | Simulated |
-| CERSAI | Simulated |
-| Data layer | BigQuery demonstration |
+| Applicant information | Synthetic data |
+| Loan assessment | Coordinated assessment workflow |
+| Eligibility evaluation | Predefined assessment logic |
+| Income verification | Demonstration assessment |
+| Bank statement analysis | Demonstration assessment |
+| Credit bureau | Simulated verification |
+| CERSAI | Simulated verification |
+| Fraud assessment | Demonstration risk evaluation |
+| Data layer | BigQuery-based demonstration |
 | Decision support | Consolidated assessment and recommendation |
 | Final approval | Human credit officer |
 | Loan disbursement | Not implemented as a live banking operation |
@@ -447,7 +577,7 @@ Potential future improvements include:
 - Secure KYC and document verification integrations.
 - Production-grade data pipelines.
 - Advanced fraud detection models.
-- Explainable machine learning-based risk assessment.
+- Explainable machine learning-based credit risk assessment.
 - Role-based access control for banking teams.
 - Comprehensive audit trails.
 - Model monitoring and performance evaluation.
@@ -460,27 +590,37 @@ These are proposed enhancements, not claims about currently implemented features
 
 ## 15. Business Value
 
-BankFlow AI demonstrates how a structured assessment workflow can support lending operations.
+BankFlow AI demonstrates how a coordinated assessment workflow can support personal loan processing.
 
-**Operational Efficiency**
+### Operational Efficiency
+
 - Organizes multiple assessment activities within a centralized workflow.
 - Reduces repetitive manual coordination in the demonstrated process.
+- Supports structured evaluation of applicant information.
 
-**Improved Transparency**
+### Improved Transparency
+
 - Presents individual assessment outcomes.
 - Makes potential exceptions and risk indicators easier to review.
+- Provides a consolidated view of the application.
 
-**Consistent Evaluation**
-- Applies predefined rules across assessment components.
-- Provides a structured approach to application evaluation.
+### Consistent Evaluation
 
-**Better Decision Support**
+- Applies predefined assessment logic.
+- Organizes multiple financial and verification checks.
+- Supports a structured approach to application evaluation.
+
+### Better Decision Support
+
 - Consolidates relevant applicant information.
-- Helps credit officers review the application more systematically.
+- Highlights potential risks and inconsistencies.
+- Helps credit officers review applications systematically.
 
-**Responsible AI Adoption**
+### Responsible AI Adoption
+
 - Retains human oversight.
 - Distinguishes automated assessment from final lending authority.
+- Demonstrates a controlled approach to AI-assisted financial workflows.
 
 ---
 
@@ -502,8 +642,15 @@ The application must not be used to make actual lending decisions or process rea
 
 **Project:** BankFlow AI – Agentic AI Personal Loan Approval Demo
 
-**Repository:** <YOUR_GITHUB_REPOSITORY_URL>
+**GitHub Repository:**  
+https://github.com/sheikh-faheem/BankFlowAI
 
 ---
 
-*BankFlow AI — Bringing structured assessment, automation, and human decision-making together.*
+<p align="center">
+
+**BankFlow AI**
+
+*Bringing intelligent assessment, coordinated workflows, and human decision-making together.*
+
+</p>
