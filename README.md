@@ -12,6 +12,15 @@ An intelligent, multi-agent loan assessment prototype designed to demonstrate ho
 
 ---
 
+# BankFlow AI
+### Agentic AI-Powered Personal Loan Assessment Platform
+
+<p align="center">
+
+[**🚀 Live Demo**](YOUR_STREAMLIT_APP_URL) | [**💻 GitHub Repository**](https://github.com/sheikh-faheem/BankFlowAI)
+
+</p>
+
 ## 1. Project Overview
 
 BankFlow AI is an Agentic AI-inspired personal loan assessment platform developed to demonstrate how coordinated assessment components can support financial institutions in evaluating personal loan applications.
