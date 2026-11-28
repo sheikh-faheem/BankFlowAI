@@ -17,7 +17,7 @@ An intelligent, multi-agent loan assessment prototype designed to demonstrate ho
 
 <p align="center">
 
-[**🚀 Live Demo**](YOUR_STREAMLIT_APP_URL) | [**💻 GitHub Repository**](https://github.com/sheikh-faheem/BankFlowAI)
+[**🚀 Live Demo**](https://bankflowai-btzkp6mkkoaqxjps358qf7.streamlit.app/) | [**💻 GitHub Repository**](https://github.com/sheikh-faheem/BankFlowAI)
 
 </p>
 
